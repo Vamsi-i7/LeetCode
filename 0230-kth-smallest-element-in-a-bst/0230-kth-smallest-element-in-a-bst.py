@@ -6,18 +6,14 @@
 #         self.right = right
 class Solution:
     def kthSmallest(self, root: TreeNode | None, k: int) -> int:
-        self.c  = 0
-        self.res = None
+        res = []
 
-        def sol(root):
-            if root is None : return 
-            sol(root.left)
-            self.c += 1
-            if self.c  == k:
-                self.res = root
-                return
-            sol(root.right)
-        sol(root)
-        return self.res.val
-        
-        
+        def inorder(node):
+            if not node: return
+
+            inorder(node.left)
+            res.append(node.val)
+            inorder(node.right)
+        inorder(root)
+
+        return res[k-1]
