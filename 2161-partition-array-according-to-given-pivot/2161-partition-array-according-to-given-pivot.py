@@ -7,12 +7,11 @@ class Solution:
         for i in range(len(nums)):
             if nums[i] < pivot:
                 l.append(nums[i])
-        for j in range(len(nums)):
-            if nums[j] > pivot:
-                g.append(nums[j])
-        for k in range(len(nums)):
-            if nums[k] == pivot:
-                e.append(nums[k])
+            if nums[i] > pivot:
+                g.append(nums[i])
+            if nums[i] == pivot:
+                e.append(nums[i])
+
 
         return l+e+g
             
