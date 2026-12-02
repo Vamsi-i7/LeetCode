@@ -6,25 +6,25 @@
 #         self.right = right
 class Solution:
     def deleteNode(self, root: TreeNode | None, key: int) -> TreeNode | None:
-        if root is None:
-            return None
-
-        if key < root.val:
-            root.left = self.deleteNode(root.left, key)
-        elif key > root.val:
-            root.right = self.deleteNode(root.right, key)
+        if not root:
+            return root
+        
+        if key > root.val:
+            root.right = self.deleteNode(root.right,key)
+        elif key < root.val:
+            root.left = self.deleteNode(root.left,key)
         else:
-            # found the node
-            if root.left is None:
-                return root.right
-            if root.right is None:
+            if not root.right:
                 return root.left
-            # two children: find in-order successor (min of right subtree)
-            succ = root.right
-            while succ.left:
-                succ = succ.left
-            root.val = succ.val
-            root.right = self.deleteNode(root.right, succ.val)
+            elif not root.left:
+                return root.right
 
+            cur = root.right
+            while cur.left:
+                cur = cur.left
+            root.val = cur.val
+            root.right = self.deleteNode(root.right,root.val)
         return root
-                
+            
+        
+        
